@@ -14,6 +14,11 @@ import { categories } from '@/lib/categories';
 
 const CategorizeHadithThemesInputSchema = z.object({
   hadithText: z.string().describe('The text of the hadith to categorize.'),
+  // We pass the categories in the input schema to make them available in the prompt
+  categories: z.array(z.object({
+      slug: z.string(),
+      name: z.string(),
+  })).describe('The available categories to choose from.')
 });
 export type CategorizeHadithThemesInput = z.infer<typeof CategorizeHadithThemesInputSchema>;
 
@@ -24,8 +29,12 @@ const CategorizeHadithThemesOutputSchema = z.object({
 export type CategorizeHadithThemesOutput = z.infer<typeof CategorizeHadithThemesOutputSchema>;
 
 
-export async function categorizeHadithThemes(input: CategorizeHadithThemesInput): Promise<CategorizeHadithThemesOutput> {
-  return categorizeHadithThemesFlow(input);
+export async function categorizeHadithThemes(input: {hadithText: string}): Promise<CategorizeHadithThemesOutput> {
+  const fullInput = {
+      ...input,
+      categories: categories.map(c => ({slug: c.slug, name: c.name}))
+  };
+  return categorizeHadithThemesFlow(fullInput);
 }
 
 const prompt = ai.definePrompt({
@@ -54,11 +63,7 @@ const categorizeHadithThemesFlow = ai.defineFlow(
     outputSchema: CategorizeHadithThemesOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt({
-        ...input,
-        // @ts-ignore - passing categories to the prompt context
-        categories: categories.map(c => ({slug: c.slug, name: c.name}))
-    });
+    const {output} = await prompt(input);
     return output!;
   }
 );

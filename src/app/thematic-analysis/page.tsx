@@ -123,7 +123,7 @@ export default function ThematicAnalysisPage() {
                 <div className="text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg">
                     <Lightbulb className="mx-auto h-12 w-12" />
                     <h3 className="mt-4 text-lg font-medium">Awaiting Analysis</h3>
-                    <p className="mt-1 text-sm">Select hadiths from the left panel and click "Analyze Themes".</p>
+                    <p className="mt-1 text-sm">Select hadiths from the left panel and click &quot;Analyze Themes&quot;.</p>
                 </div>
             )}
             
