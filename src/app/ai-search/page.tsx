@@ -153,7 +153,7 @@ export default function AISearchPage() {
             AI Semantic Search
           </h2>
           <p className="text-lg text-muted-foreground">
-            Ask a natural language question to find the most relevant hadiths, powered by AI.
+            Ask a natural language question to find the most relevant hadiths.
           </p>
       </div>
 
