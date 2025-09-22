@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
-import { MessageSquareQuote, Network } from 'lucide-react';
+import { MessageSquareQuote, Network, Star, LoaderCircle } from 'lucide-react';
 import { Separator } from './ui/separator';
 import Link from 'next/link';
 import {
@@ -17,15 +17,28 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { useAuth } from '@/context/auth-context';
+import { addFavorite, removeFavorite } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 type HadithCardProps = {
   hadith: Hadith;
   onExplain: () => void;
   onSelect: (isSelected: boolean) => void;
   isSelected: boolean;
+  isFavorite: boolean;
+  onFavoriteChange: (hadithId: number, isFavorited: boolean) => void;
+  isFavoritesLoading: boolean;
 };
 
-export function HadithCard({ hadith, onExplain, onSelect, isSelected }: HadithCardProps) {
+export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite, onFavoriteChange, isFavoritesLoading }: HadithCardProps) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const router = useRouter();
+  const [isTogglingFavorite, setIsTogglingFavorite] = useState(false);
+
   const category = categories.find((c) => c.slug === hadith.categorySlug);
   const narrator = narrators.find((n) => n.name === hadith.narrator);
   const Icon = category?.icon;
@@ -34,17 +47,69 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected }: HadithCa
     onSelect(checked === true);
   };
   
+  const handleFavoriteToggle = async () => {
+    if (!user) {
+      toast({
+        title: "Login Required",
+        description: "Please log in to save your favorite hadiths.",
+        action: <Button onClick={() => router.push('/login')}>Login</Button>
+      });
+      return;
+    }
+    
+    setIsTogglingFavorite(true);
+    try {
+      if (isFavorite) {
+        await removeFavorite(user.uid, hadith.id);
+        onFavoriteChange(hadith.id, false);
+        toast({ title: "Removed from Favorites" });
+      } else {
+        await addFavorite(user.uid, hadith.id);
+        onFavoriteChange(hadith.id, true);
+        toast({ title: "Added to Favorites" });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsTogglingFavorite(false);
+    }
+  };
+
   return (
     <Card className="flex flex-col h-full hover:shadow-md transition-shadow duration-300">
-      <CardHeader>
+       <CardHeader className="flex-row justify-between items-center">
         {category && Icon && (
-          <div className="flex justify-between items-center">
              <Badge variant="secondary" className="capitalize">
               <Icon className="mr-1.5 h-3.5 w-3.5" />
               {category.name}
             </Badge>
-          </div>
         )}
+         <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-8 w-8 text-muted-foreground hover:text-accent"
+                      onClick={handleFavoriteToggle}
+                      disabled={isTogglingFavorite || isFavoritesLoading}
+                    >
+                      {isTogglingFavorite ? (
+                        <LoaderCircle className="animate-spin" />
+                      ) : (
+                        <Star className={isFavorite ? 'fill-accent text-accent' : ''} />
+                      )}
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent side="top">
+                    <p>{isFavorite ? 'Remove from favorites' : 'Add to favorites'}</p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
       </CardHeader>
       <CardContent className="flex-1">
         <blockquote className="italic text-lg">

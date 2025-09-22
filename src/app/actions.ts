@@ -5,7 +5,13 @@ import { compareHadiths } from "@/ai/flows/compare-hadiths-flow";
 import { categorizeHadithThemes, type CategorizeHadithThemesOutput } from "@/ai/flows/categorize-hadith-themes";
 import { generateAudio } from "@/ai/flows/generate-audio-flow";
 import { analyzeThemes } from "@/ai/flows/thematic-analysis-flow";
-import type { Hadith } from "@/lib/types";
+import { 
+    addFavorite as dbAddFavorite, 
+    removeFavorite as dbRemoveFavorite,
+    getFavoriteHadiths as dbGetFavoriteHadiths,
+    updateNote as dbUpdateNote
+} from "@/lib/firestore";
+import type { Hadith, FavoriteHadith } from "@/lib/types";
 
 export async function getHadithExplanation(hadithText: string) {
   try {
@@ -60,5 +66,46 @@ export async function getThematicAnalysis(hadiths: Hadith[]) {
     } catch (error) {
         console.error("Error getting thematic analysis:", error);
         return "I am sorry, but I was unable to generate a thematic analysis at this time. This could be due to a temporary issue with the service. Please try again later.";
+    }
+}
+
+
+export async function addFavorite(userId: string, hadithId: number) {
+    try {
+        await dbAddFavorite(userId, hadithId);
+        return { success: true };
+    } catch (error) {
+        console.error("Error adding favorite:", error);
+        return { success: false, error: "Failed to add favorite." };
+    }
+}
+
+export async function removeFavorite(userId: string, hadithId: number) {
+    try {
+        await dbRemoveFavorite(userId, hadithId);
+        return { success: true };
+    } catch (error) {
+        console.error("Error removing favorite:", error);
+        return { success: false, error: "Failed to remove favorite." };
+    }
+}
+
+export async function getFavoriteHadiths(userId: string): Promise<FavoriteHadith[]> {
+    try {
+        const favs = await dbGetFavoriteHadiths(userId);
+        return favs;
+    } catch (error) {
+        console.error("Error fetching favorite hadiths:", error);
+        return [];
+    }
+}
+
+export async function updateNote(userId: string, hadithId: number, note: string) {
+    try {
+        await dbUpdateNote(userId, hadithId, note);
+        return { success: true };
+    } catch (error) {
+        console.error("Error updating note:", error);
+        return { success: false, error: "Failed to update note." };
     }
 }

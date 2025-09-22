@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useState, useMemo, useEffect } from 'react';
 import { hadiths } from '@/lib/hadith-data';
 import { categories } from '@/lib/categories';
-import type { Hadith } from '@/lib/types';
+import type { Hadith, FavoriteHadith } from '@/lib/types';
 import { Header } from '@/components/header';
 import { HadithCard } from '@/components/hadith-card';
 import { HadithExplanationDialog } from '@/components/hadith-explanation-dialog';
@@ -14,20 +14,53 @@ import { Button } from '@/components/ui/button';
 import { Search, GitCompareArrows, X } from 'lucide-react';
 import { HadithOfTheDayCard } from '@/components/hadith-of-the-day';
 import { CategoryFilters } from '@/components/category-filters';
+import { useAuth } from '@/context/auth-context';
+import { getFavoriteHadiths } from './actions';
+import { useToast } from '@/hooks/use-toast';
+
 
 export default function Home() {
+  const { user } = useAuth();
+  const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [explainingHadith, setExplainingHadith] = useState<Hadith | null>(null);
   const [isComparisonOpen, setComparisonOpen] = useState(false);
   const [hadithOfTheDay, setHadithOfTheDay] = useState<Hadith | null>(null);
+  const [favoriteHadiths, setFavoriteHadiths] = useState<Map<number, FavoriteHadith>>(new Map());
+  const [isFavoritesLoading, setIsFavoritesLoading] = useState(true);
 
   useEffect(() => {
     // Select a random hadith on client-side mount to avoid hydration mismatch
     const randomHadith = hadiths[Math.floor(Math.random() * hadiths.length)];
     setHadithOfTheDay(randomHadith);
   }, []);
+
+  useEffect(() => {
+    if (user) {
+      setIsFavoritesLoading(true);
+      getFavoriteHadiths(user.uid)
+        .then(favs => {
+          const favMap = new Map(favs.map(f => [f.id, f]));
+          setFavoriteHadiths(favMap);
+        })
+        .catch(() => {
+          toast({
+            title: "Error",
+            description: "Could not load your favorites.",
+            variant: "destructive"
+          });
+        })
+        .finally(() => {
+          setIsFavoritesLoading(false);
+        });
+    } else {
+      setFavoriteHadiths(new Map());
+      setIsFavoritesLoading(false);
+    }
+  }, [user, toast]);
+
 
   const filteredHadiths = useMemo(() => {
     let results = hadiths;
@@ -67,6 +100,19 @@ export default function Home() {
     return hadiths.filter((h) => selectedIds.has(h.id));
   }, [selectedIds]);
 
+  const onFavoriteChange = (hadithId: number, isFavorited: boolean) => {
+    if (isFavorited) {
+      const fav = { id: hadithId, note: '', addedAt: new Date() };
+      setFavoriteHadiths(prev => new Map(prev).set(hadithId, fav));
+    } else {
+      setFavoriteHadiths(prev => {
+        const newMap = new Map(prev);
+        newMap.delete(hadithId);
+        return newMap;
+      });
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -83,7 +129,13 @@ export default function Home() {
 
           {hadithOfTheDay && (
             <div className="mb-12">
-              <HadithOfTheDayCard hadith={hadithOfTheDay} onExplain={() => setExplainingHadith(hadithOfTheDay)} />
+              <HadithOfTheDayCard 
+                hadith={hadithOfTheDay} 
+                onExplain={() => setExplainingHadith(hadithOfTheDay)}
+                isFavorite={favoriteHadiths.has(hadithOfTheDay.id)}
+                onFavoriteChange={onFavoriteChange}
+                isFavoritesLoading={isFavoritesLoading}
+               />
             </div>
           )}
 
@@ -113,6 +165,9 @@ export default function Home() {
                 onExplain={() => setExplainingHadith(hadith)}
                 onSelect={(isSelected) => handleSelect(hadith.id, isSelected)}
                 isSelected={selectedIds.has(hadith.id)}
+                isFavorite={favoriteHadiths.has(hadith.id)}
+                onFavoriteChange={onFavoriteChange}
+                isFavoritesLoading={isFavoritesLoading}
               />
             ))}
           </div>

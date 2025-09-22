@@ -17,7 +17,12 @@ export type Hadith = {
 
 export type Narrator = {
     id: number;
-    name: string;
+    name:string;
     slug: string;
     bio: string;
+};
+
+export type FavoriteHadith = Hadith & {
+    note: string;
+    addedAt: Date;
 };

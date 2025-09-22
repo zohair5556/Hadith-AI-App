@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/auth-context';
 import { Logo } from '@/components/ui/logo';
 import { Button } from '@/components/ui/button';
-import { BookCopy, LayoutDashboard, BrainCircuit, User, LogIn } from 'lucide-react';
+import { BookCopy, LayoutDashboard, BrainCircuit, User, LogIn, Star } from 'lucide-react';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import {
   DropdownMenu,
@@ -61,6 +61,14 @@ export function Header() {
               AI Categorizer
             </Link>
           </Button>
+          {user && (
+            <Button asChild variant="outline">
+              <Link href="/favorites">
+                <Star />
+                My Favorites
+              </Link>
+            </Button>
+          )}
           <div className="w-px h-6 bg-border mx-2" />
           {loading ? (
              <Button variant="ghost" size="icon" className="rounded-full">
