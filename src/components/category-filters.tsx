@@ -11,7 +11,13 @@ type CategoryFiltersProps = {
 
 export function CategoryFilters({ selectedCategory, onSelectCategory }: CategoryFiltersProps) {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
+    <div className="flex flex-wrap items-center justify-start gap-2">
+      <Button
+        variant={selectedCategory === null ? 'default' : 'outline'}
+        onClick={() => onSelectCategory(null)}
+      >
+        All Categories
+      </Button>
       {categories.map((category) => {
         const Icon = category.icon;
         return (
@@ -26,17 +32,6 @@ export function CategoryFilters({ selectedCategory, onSelectCategory }: Category
           </Button>
         );
       })}
-      {selectedCategory && (
-        <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => onSelectCategory(null)}
-            className="flex items-center gap-1"
-        >
-            <X className="h-4 w-4" />
-            Clear
-        </Button>
-      )}
     </div>
   );
 }

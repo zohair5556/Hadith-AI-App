@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useState, useMemo, useEffect } from 'react';
 import { hadiths } from '@/lib/hadith-data';
 import { categories } from '@/lib/categories';
+import { narrators } from '@/lib/narrators';
 import type { Hadith, FavoriteHadith } from '@/lib/types';
 import { Header } from '@/components/header';
 import { HadithCard } from '@/components/hadith-card';
@@ -17,13 +18,15 @@ import { CategoryFilters } from '@/components/category-filters';
 import { useAuth } from '@/context/auth-context';
 import { getFavoriteHadiths } from './actions';
 import { useToast } from '@/hooks/use-toast';
-
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function Home() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedNarrator, setSelectedNarrator] = useState<string | null>(null);
+  const [selectedSource, setSelectedSource] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [explainingHadith, setExplainingHadith] = useState<Hadith | null>(null);
   const [isComparisonOpen, setComparisonOpen] = useState(false);
@@ -61,12 +64,22 @@ export default function Home() {
     }
   }, [user, toast]);
 
+  const sources = useMemo(() => {
+    const allSources = hadiths.flatMap(h => h.source.split(',').map(s => s.trim().replace(/ \d+$/, '')));
+    return [...new Set(allSources)].sort();
+  }, []);
 
   const filteredHadiths = useMemo(() => {
     let results = hadiths;
 
     if (selectedCategory) {
       results = results.filter((h) => h.categorySlug === selectedCategory);
+    }
+    if (selectedNarrator) {
+      results = results.filter((h) => h.narrator === selectedNarrator);
+    }
+    if (selectedSource) {
+      results = results.filter((h) => h.source.includes(selectedSource));
     }
     
     if (!searchQuery) return results;
@@ -82,7 +95,7 @@ export default function Home() {
           ?.name.toLowerCase()
           .includes(lowercasedQuery)
     );
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, selectedNarrator, selectedSource]);
 
   const handleSelect = (id: number, isSelected: boolean) => {
     setSelectedIds((prev) => {
@@ -139,11 +152,44 @@ export default function Home() {
             </div>
           )}
 
-          <div className="mb-8">
-            <CategoryFilters
-              selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
-            />
+          <div className="mb-8 p-4 border rounded-lg bg-card space-y-4">
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <p className="text-sm font-medium mb-2">Filter by Narrator</p>
+                   <Select onValueChange={(value) => setSelectedNarrator(value === 'all' ? null : value)} value={selectedNarrator || 'all'}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a narrator" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Narrators</SelectItem>
+                        {narrators.map(narrator => (
+                          <SelectItem key={narrator.slug} value={narrator.name}>{narrator.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                </div>
+                <div>
+                  <p className="text-sm font-medium mb-2">Filter by Source</p>
+                  <Select onValueChange={(value) => setSelectedSource(value === 'all' ? null : value)} value={selectedSource || 'all'}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a source" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Sources</SelectItem>
+                        {sources.map(source => (
+                          <SelectItem key={source} value={source}>{source}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                </div>
+                <div className="md:col-span-3">
+                  <p className="text-sm font-medium mb-2">Filter by Category</p>
+                  <CategoryFilters
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={setSelectedCategory}
+                  />
+                </div>
+            </div>
           </div>
 
           <div className="relative max-w-2xl mx-auto mb-12">
