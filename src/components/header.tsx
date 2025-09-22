@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/auth-context';
 import { Button } from '@/components/ui/button';
-import { User, LogIn, Menu, BookHeart, Home, LayoutDashboard, Star, Search, Sparkles, FolderKanban } from 'lucide-react';
+import { User, LogIn, Menu, BookHeart, Home, LayoutDashboard, Star, Search, Sparkles, FolderKanban, BookOpenCheck } from 'lucide-react';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import {
   DropdownMenu,
@@ -22,6 +22,7 @@ import { usePathname } from 'next/navigation';
 
 const navLinks = [
     { href: '/', label: 'Home', icon: Home },
+    { href: '/duas', label: 'Duas', icon: BookOpenCheck },
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/favorites', label: 'Favorites', icon: Star, auth: true },
 ];

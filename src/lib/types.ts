@@ -26,3 +26,19 @@ export type FavoriteHadith = Hadith & {
     note: string;
     addedAt: Date;
 };
+
+export type Dua = {
+  id: number;
+  category: string;
+  arabic: string;
+  translation: string;
+  transliteration: string;
+  reference: string;
+};
+
+export type DuaCategory = {
+  slug: string;
+  name: string;
+  description: string;
+  duas: Dua[];
+};
