@@ -5,8 +5,11 @@ import {HadithExplanationDialog} from '@/components/hadith-explanation-dialog';
 import {hadiths} from '@/lib/hadith-data';
 import {narrators} from '@/lib/narrators';
 import {notFound} from 'next/navigation';
-import {useState, useMemo} from 'react';
-import type {Hadith} from '@/lib/types';
+import {useState, useMemo, useEffect} from 'react';
+import type {Hadith, FavoriteHadith} from '@/lib/types';
+import { useAuth } from '@/context/auth-context';
+import { getFavoriteHadiths } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
 
 type NarratorPageProps = {
   params: {
@@ -14,38 +17,82 @@ type NarratorPageProps = {
   };
 };
 
-export deault unction NarratorPage({params}: NarratorPageProps) {
+export default function NarratorPage({params}: NarratorPageProps) {
   const [explainingHadith, setExplainingHadith] = useState<Hadith | null>(null);
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [favoriteHadiths, setFavoriteHadiths] = useState<Map<number, FavoriteHadith>>(new Map());
+  const [isFavoritesLoading, setIsFavoritesLoading] = useState(true);
+
+  useEffect(() => {
+    if (user) {
+      setIsFavoritesLoading(true);
+      getFavoriteHadiths(user.uid)
+        .then(favs => {
+          const favMap = new Map(favs.map(f => [f.id, f]));
+          setFavoriteHadiths(favMap);
+        })
+        .catch(() => {
+          toast({
+            title: "Error",
+            description: "Could not load your favorites.",
+            variant: "destructive"
+          });
+        })
+        .finally(() => {
+          setIsFavoritesLoading(false);
+        });
+    } else {
+      setFavoriteHadiths(new Map());
+      setIsFavoritesLoading(false);
+    }
+  }, [user, toast]);
   
   const narrator = useMemo(
-    () => narrators.ind(n => n.slug === params.slug),
+    () => narrators.find(n => n.slug === params.slug),
     [params.slug]
   );
 
   const narratorHadiths = useMemo(
-    () => hadiths.ilter(h => h.narrator === narrator?.name),
+    () => hadiths.filter(h => h.narrator === narrator?.name),
     [narrator]
   );
 
   if (!narrator) {
-    notound();
+    notFound();
   }
 
-  // Dummy state or selection as it's not used here but required by HadithCard
+  // Dummy state for selection as it's not used here but required by HadithCard
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const handleSelect = (id: number, isSelected: boolean) => {
-    // No-op or this page
+    // No-op for this page
+  };
+
+  const onFavoriteChange = (hadithId: number, isFavorited: boolean) => {
+    const hadith = narratorHadiths.find(h => h.id === hadithId);
+    if (!hadith) return;
+    
+    if (isFavorited) {
+      const fav: FavoriteHadith = { ...hadith, note: '', addedAt: new Date() };
+      setFavoriteHadiths(prev => new Map(prev).set(hadithId, fav));
+    } else {
+      setFavoriteHadiths(prev => {
+        const newMap = new Map(prev);
+        newMap.delete(hadithId);
+        return newMap;
+      });
+    }
   };
 
 
   return (
-      <main className="lex-1">
+      <main className="flex-1">
         <div className="container mx-auto px-4 md:px-6 py-8">
           <section className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl ont-bold ont-headline mb-2">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-2">
               {narrator.name}
             </h2>
-            <p className="text-lg text-muted-oreground max-w-3xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               {narrator.bio}
             </p>
           </section>
@@ -58,13 +105,16 @@ export deault unction NarratorPage({params}: NarratorPageProps) {
                 onExplain={() => setExplainingHadith(hadith)}
                 onSelect={(isSelected) => handleSelect(hadith.id, isSelected)}
                 isSelected={selectedIds.has(hadith.id)}
+                isFavorite={favoriteHadiths.has(hadith.id)}
+                onFavoriteChange={onFavoriteChange}
+                isFavoritesLoading={isFavoritesLoading}
               />
             ))}
           </div>
 
            {narratorHadiths.length === 0 && (
-            <div className="text-center py-16 text-muted-oreground">
-              <p className="text-lg">No hadiths ound or this narrator.</p>
+            <div className="text-center py-16 text-muted-foreground">
+              <p className="text-lg">No hadiths found for this narrator.</p>
             </div>
           )}
         </div>
