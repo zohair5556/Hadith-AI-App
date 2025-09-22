@@ -9,6 +9,7 @@ export type Category = {
 export type Hadith = {
   id: number;
   text: string;
+  arabic: string;
   narrator: string;
   isnad: string;
   source: string;
