@@ -1,0 +1,68 @@
+"use client";
+
+import type { Hadith } from '@/lib/types';
+import { categories } from '@/lib/categories';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+import { MessageSquareQuote, Check } from 'lucide-react';
+import { Separator } from './ui/separator';
+
+type HadithCardProps = {
+  hadith: Hadith;
+  onExplain: () => void;
+  onSelect: (isSelected: boolean) => void;
+  isSelected: boolean;
+};
+
+export function HadithCard({ hadith, onExplain, onSelect, isSelected }: HadithCardProps) {
+  const category = categories.find((c) => c.slug === hadith.categorySlug);
+  const Icon = category?.icon;
+
+  const handleCheckedChange = (checked: boolean | 'indeterminate') => {
+    onSelect(checked === true);
+  };
+  
+  return (
+    <Card className="flex flex-col h-full hover:shadow-md transition-shadow duration-300">
+      <CardHeader>
+        {category && Icon && (
+          <div className="flex justify-between items-center">
+             <Badge variant="secondary" className="capitalize">
+              <Icon className="mr-1.5 h-3.5 w-3.5" />
+              {category.name}
+            </Badge>
+          </div>
+        )}
+      </CardHeader>
+      <CardContent className="flex-1">
+        <blockquote className="italic text-lg">
+          <p>&ldquo;{hadith.text}&rdquo;</p>
+        </blockquote>
+        <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+      </CardContent>
+      <Separator className="my-0" />
+      <CardFooter className="flex justify-between items-center p-4 bg-muted/50">
+        <div className="flex items-center space-x-2">
+            <Checkbox
+              id={`compare-${hadith.id}`}
+              checked={isSelected}
+              onCheckedChange={handleCheckedChange}
+            />
+            <Label
+              htmlFor={`compare-${hadith.id}`}
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Compare
+            </Label>
+        </div>
+        <Button variant="outline" size="sm" onClick={onExplain}>
+          <MessageSquareQuote className="mr-2 h-4 w-4" />
+          Explain
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}

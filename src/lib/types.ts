@@ -1,0 +1,15 @@
+import type { LucideIcon } from 'lucide-react';
+
+export type Category = {
+  slug: string;
+  name: string;
+  icon: LucideIcon;
+};
+
+export type Hadith = {
+  id: number;
+  text: string;
+  narrator: string;
+  source: string;
+  categorySlug: string;
+};
