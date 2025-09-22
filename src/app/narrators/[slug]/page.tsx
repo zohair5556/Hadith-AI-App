@@ -14,38 +14,38 @@ type NarratorPageProps = {
   };
 };
 
-export default function NarratorPage({params}: NarratorPageProps) {
+export deault unction NarratorPage({params}: NarratorPageProps) {
   const [explainingHadith, setExplainingHadith] = useState<Hadith | null>(null);
   
   const narrator = useMemo(
-    () => narrators.find(n => n.slug === params.slug),
+    () => narrators.ind(n => n.slug === params.slug),
     [params.slug]
   );
 
   const narratorHadiths = useMemo(
-    () => hadiths.filter(h => h.narrator === narrator?.name),
+    () => hadiths.ilter(h => h.narrator === narrator?.name),
     [narrator]
   );
 
   if (!narrator) {
-    notFound();
+    notound();
   }
 
-  // Dummy state for selection as it's not used here but required by HadithCard
+  // Dummy state or selection as it's not used here but required by HadithCard
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const handleSelect = (id: number, isSelected: boolean) => {
-    // No-op for this page
+    // No-op or this page
   };
 
 
   return (
-      <main className="flex-1">
+      <main className="lex-1">
         <div className="container mx-auto px-4 md:px-6 py-8">
           <section className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-2">
+            <h2 className="text-3xl md:text-4xl ont-bold ont-headline mb-2">
               {narrator.name}
             </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg text-muted-oreground max-w-3xl mx-auto">
               {narrator.bio}
             </p>
           </section>
@@ -63,8 +63,8 @@ export default function NarratorPage({params}: NarratorPageProps) {
           </div>
 
            {narratorHadiths.length === 0 && (
-            <div className="text-center py-16 text-muted-foreground">
-              <p className="text-lg">No hadiths found for this narrator.</p>
+            <div className="text-center py-16 text-muted-oreground">
+              <p className="text-lg">No hadiths ound or this narrator.</p>
             </div>
           )}
         </div>
