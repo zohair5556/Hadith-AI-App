@@ -29,7 +29,7 @@ const navLinks = [
 const aiLinks = [
     { href: '/ai-search', label: 'AI Search', icon: Search },
     { href: '/thematic-analysis', label: 'Thematic Analysis', icon: Sparkles },
-    { href: '/ai-categorizer', label: 'AI Categorizer', icon: FolderKanban },
+    { href: '/ai-categorizer', label: 'Hadith Categorizer', icon: FolderKanban },
 ];
 
 

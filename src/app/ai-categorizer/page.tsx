@@ -44,7 +44,7 @@ export default function AICategorizerPage() {
     <div className="flex-1 p-4 md:p-8 space-y-8">
       <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold font-headline mb-2">
-            AI Hadith Categorizer
+            Hadith Categorizer
           </h2>
           <p className="text-lg text-muted-foreground">
             Enter the text of a hadith below, and our AI will suggest the most relevant category for it.
