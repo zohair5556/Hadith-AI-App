@@ -27,7 +27,7 @@ const navLinks = [
 ];
 
 const aiLinks = [
-    { href: '/ai-search', label: 'AI Search', icon: Search },
+    { href: '/ai-search', label: 'Semantic Search', icon: Search },
     { href: '/thematic-analysis', label: 'Thematic Analysis', icon: Sparkles },
     { href: '/ai-categorizer', label: 'Hadith Categorizer', icon: FolderKanban },
 ];
