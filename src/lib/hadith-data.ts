@@ -4,7 +4,6 @@ export const hadiths: Hadith[] = [
   {
     id: 1,
     text: "Actions are but by intentions and every man shall have but that which he intended. Thus he whose migration was for Allah and His messenger, his migration was for Allah and His messenger, and he whose migration was to achieve some worldly benefit or to take some woman in marriage, his migration was for that for which he migrated.",
-    arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوْ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.",
     narrator: "Umar ibn al-Khattab",
     isnad: "Alqamah ibn Waqqas al-Laythi > Muhammad ibn Ibrahim al-Taymi > Yahya ibn Sa'id al-Ansari > Sufyan al-Thawri > Abdullah ibn al-Mubarak",
     source: "Sahih al-Bukhari 1, Sahih Muslim 1907",
@@ -13,7 +12,6 @@ export const hadiths: Hadith[] = [
   {
     id: 2,
     text: "The strong is not the one who overcomes the people by his strength, but the strong is the one who controls himself while in anger.",
-    arabic: "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ.",
     narrator: "Abu Huraira",
     isnad: "Sa'id ibn al-Musayyib > Abu Salama > A'raj > Abu Zinad > Shu'ayb",
     source: "Sahih al-Bukhari 6114",
@@ -22,7 +20,6 @@ export const hadiths: Hadith[] = [
   {
     id: 3,
     text: 'Whosoever treads a path in search of knowledge, Allah will make easy for him a path to Paradise.',
-    arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ.",
     narrator: "Abu Huraira",
     isnad: "Abu Salih > Al-A'mash > Abu Mu'awiyah > Qutaybah > Ibn Majah",
     source: "Sahih Muslim 2699",
@@ -31,7 +28,6 @@ export const hadiths: Hadith[] = [
   {
     id: 4,
     text: "The best among you are those who have the best manners and character.",
-    arabic: "إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا.",
     narrator: "Abdullah ibn Amr",
     isnad: "Masruq > Shaqiq > Zayd ibn Aslam > Al-Qa'nabi > Al-Bukhari",
     source: "Sahih al-Bukhari 3559",
@@ -40,7 +36,6 @@ export const hadiths: Hadith[] = [
   {
     id: 5,
     text: "There is no prayer for one who does not recite the Opening of the Book (Al-Fatiha).",
-    arabic: "لاَ صَلاَةَ لِمَنْ لَمْ يَقْرَأْ بِفَاتِحَةِ الْكِتَابِ.",
     narrator: "Ubadah ibn al-Samit",
     isnad: "Mahmud ibn al-Rabi' > Al-Zuhri > Ma'mar > Abd al-Razzaq > Ahmad ibn Hanbal",
     source: "Sahih al-Bukhari 756",
@@ -49,7 +44,6 @@ export const hadiths: Hadith[] = [
   {
     id: 6,
     text: "Wealth is not in having many possessions. Rather, true wealth is the richness of the soul.",
-    arabic: "لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ، وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ.",
     narrator: "Abu Huraira",
     isnad: "Abu Salih Dhakwan > A'raj > Ibn Shihab al-Zuhri > Yunus ibn Yazid > Al-Layth",
     source: "Sahih Muslim 1051",
@@ -58,7 +52,6 @@ export const hadiths: Hadith[] = [
   {
     id: 7,
     text: "None of you will believe until you love for your brother what you love for yourself.",
-    arabic: "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ.",
     narrator: "Anas ibn Malik",
     isnad: "Qatadah > Shu'bah > Yahya al-Qattan > Musaddad > Al-Bukhari",
     source: "Sahih al-Bukhari 13, Sahih Muslim 45",
@@ -67,7 +60,6 @@ export const hadiths: Hadith[] = [
   {
     id: 8,
     text: "A man's true wealth is the good he does in this world.",
-    arabic: "إِنَّمَا مَالُ أَحَدِكُمْ مَا قَدَّمَ، وَمَالُ وَارِثِهِ مَا أَخَّرَ.",
     narrator: "Abu Dharr al-Ghifari",
     isnad: "Al-Ahnaf ibn Qays > Al-Hasan al-Basri > Yunus ibn Ubayd > Hammad ibn Zayd > Affan",
     source: "Musnad Ahmad",
@@ -76,7 +68,6 @@ export const hadiths: Hadith[] = [
   {
     id: 9,
     text: "The seeking of knowledge is obligatory for every Muslim.",
-    arabic: "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ.",
     narrator: "Anas ibn Malik",
     isnad: "Makhul > Hafs ibn Maysarah > 'Abd al-Wahhab al-Thaqafi > Hisham ibn 'Ammar > Ibn Majah",
     source: "Sunan Ibn Majah 224",
@@ -85,7 +76,6 @@ export const hadiths: Hadith[] = [
   {
     id: 10,
     text: "Beware of suspicion, for suspicion is the worst of false tales.",
-    arabic: "إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ.",
     narrator: "Abu Huraira",
     isnad: "Tawus > Ma'mar ibn Rashid > 'Abd al-Razzaq > Ishaq ibn Ibrahim > Muslim",
     source: "Sahih al-Bukhari 5143, Sahih Muslim 2563",
@@ -94,7 +84,6 @@ export const hadiths: Hadith[] = [
   {
     id: 11,
     text: "The reward of deeds depends upon the intentions and every person will get the reward according to what he has intended.",
-    arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى.",
     narrator: "Umar ibn al-Khattab",
     isnad: "Ibrahim al-Nakhai > Hammad > Abu Hanifa > Waki' > Al-Humaydi",
     source: "Sahih al-Bukhari 54",
@@ -103,7 +92,6 @@ export const hadiths: Hadith[] = [
   {
     id: 12,
     text: "He who eats his fill while his neighbor goes to bed hungry is not a believer.",
-    arabic: "لَيْسَ الْمُؤْمِنُ الَّذِي يَشْبَعُ وَجَارُهُ جَائِعٌ إِلَى جَنْبِهِ.",
     narrator: "Ibn Abbas",
     isnad: "Mujahid > Abu Bishr > Shu'bah > 'Abdullah ibn al-Mubarak > Al-Bayhaqi",
     source: "Al-Sunan al-Kubra",
@@ -112,7 +100,6 @@ export const hadiths: Hadith[] = [
   {
     id: 13,
     text: "The best of charity is to give water to drink.",
-    arabic: "أَفْضَلُ الصَّدَقَةِ سَقْيُ الْمَاءِ.",
     narrator: "Sa'd ibn Ubadah",
     isnad: "Al-Hasan al-Basri > Qatadah > Sa'id ibn Abi 'Arubah > Yahya ibn Sa'id al-Qattan > Abu Dawud",
     source: "Sunan Abi Dawood 1679",
@@ -121,7 +108,6 @@ export const hadiths: Hadith[] = [
   {
     id: 14,
     text: "The first matter to be judged between people on the Day of Judgment will be bloodshed.",
-    arabic: "أَوَّلُ مَا يُقْضَى بَيْنَ النَّاسِ يَوْمَ الْقِيَامَةِ فِي الدِّمَاءِ.",
     narrator: "Abdullah ibn Masud",
     isnad: "Alqamah > Ibrahim > Al-A'mash > Sufyan al-Thawri > Al-Bukhari",
     source: "Sahih al-Bukhari 6533, Sahih Muslim 1678",
@@ -130,7 +116,6 @@ export const hadiths: Hadith[] = [
   {
     id: 15,
     text: "If you want to soften your heart, then feed the poor and pat the head of the orphan.",
-    arabic: "إِنْ أَرَدْتَ أَنْ يَلِينَ قَلْبُكَ فَأَطْعِمِ الْمِسْكِينَ وَامْسَحْ رَأْسَ الْيَتِيمِ.",
     narrator: "Abu Huraira",
     isnad: "Abu 'Uthman al-Nahdi > 'Asim al-Ahwal > Jarir ibn 'Abd al-Hamid > Ahmad ibn Hanbal",
     source: "Musnad Ahmad",
@@ -139,7 +124,6 @@ export const hadiths: Hadith[] = [
   {
     id: 16,
     text: "The best of what a man leaves behind are three: a righteous child who prays for him, an ongoing charity whose reward continues to reach him, and knowledge that is acted upon after him.",
-    arabic: "خَيْرُ مَا يُخَلِّفُ الرَّجُلُ مِنْ بَعْدِهِ ثَلَاثٌ: وَلَدٌ صَالِحٌ يَدْعُو لَهُ، وَصَدَقَةٌ تَجْرِي يَبْلُغُهُ أَجْرُهَا، وَعِلْمٌ يُعْمَلُ بِهِ مِنْ بَعْدِهِ.",
     narrator: "Abu Qatadah",
     isnad: "Sa'id ibn al-Musayyib > Yahya ibn Abi Kathir > Al-Awza'i > Al-Walid ibn Muslim > Ibn Majah",
     source: "Sunan Ibn Majah 242",
@@ -148,7 +132,6 @@ export const hadiths: Hadith[] = [
   {
     id: 17,
     text: "The most beloved of deeds to Allah are the most consistent of them, even if they are few.",
-    arabic: "أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ.",
     narrator: "Aisha",
     isnad: "Masruq > 'Amrah bint 'Abd al-Rahman > Hisham ibn 'Urwah > Malik ibn Anas > Al-Bukhari",
     source: "Sahih al-Bukhari 6464, Sahih Muslim 783",
@@ -157,7 +140,6 @@ export const hadiths: Hadith[] = [
   {
     id: 18,
     text: "The five prayers and from one Friday prayer to the next are an expiation for whatever (sins) come in between, so long as one does not commit any major sin.",
-    arabic: "الصَّلَوَاتُ الْخَمْسُ وَالْجُمُعَةُ إِلَى الْجُمُعَةِ كَفَّارَةٌ لِمَا بَيْنَهُنَّ مَا لَمْ تُغْشَ الْكَبَائِرُ.",
     narrator: "Abu Huraira",
     isnad: "Al-A'raj > Abu Salih > Sa'id ibn al-Musayyib > Malik ibn Anas > Muslim",
     source: "Sahih Muslim 233",
@@ -166,7 +148,6 @@ export const hadiths: Hadith[] = [
   {
     id: 19,
     text: "Do not be people without minds of your own, saying that if others treat you well you will treat them well, and that if they do wrong you will do wrong. But accustom yourselves to do good if people do good and not to do wrong if they do evil.",
-    arabic: "لاَ تَكُونُوا إِمَّعَةً، تَقُولُونَ: إِنْ أَحْسَنَ النَّاسُ أَحْسَنَّا، وَإِنْ ظَلَمُوا ظَلَمْنَا، وَلَكِنْ وَطِّنُوا أَنْفُسَكُمْ عَلَى أَنْ تُحْسِنُوا إِنْ أَحْسَنَ النَّاسُ وَأَنْ لاَ تَظْلِمُوا إِنْ أَسَاءُوا.",
     narrator: "Hudhaifah",
     isnad: "Rib'i ibn Hirash > Mansur ibn al-Mu'tamir > Sufyan al-Thawri > 'Abd al-Rahman ibn Mahdi > At-Tirmidhi",
     source: "Jami` at-Tirmidhi 2007",
@@ -175,7 +156,6 @@ export const hadiths: Hadith[] = [
   {
     id: 20,
     text: "Indeed, truthfulness leads to righteousness, and indeed righteousness leads to Paradise.",
-    arabic: "إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ.",
     narrator: "Abdullah ibn Masud",
     isnad: "Zirr ibn Hubaysh > 'Asim ibn Bahdalah > Al-A'mash > Jarir > Al-Bukhari",
     source: "Sahih al-Bukhari 6094, Sahih Muslim 2607",
@@ -184,7 +164,6 @@ export const hadiths: Hadith[] = [
   {
     id: 21,
     text: "When a man dies, his deeds come to an end except for three things: Sadaqah Jariyah (ceaseless charity); a knowledge which is beneficial, or a virtuous descendant who prays for him (for the deceased).",
-    arabic: "إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلاَّ مِنْ ثَلاَثَةٍ: إِلاَّ مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ.",
     narrator: "Abu Huraira",
     isnad: "Muhammad ibn Sirin > 'Abd al-Rahman ibn Abi 'Amra > Al-Ala' ibn 'Abd al-Rahman > Muslim",
     source: "Sahih Muslim 1631",
@@ -193,7 +172,6 @@ export const hadiths: Hadith[] = [
   {
     id: 22,
     text: "The believer's shade on the Day of Resurrection will be his charity.",
-    arabic: "ظِلُّ الْمُؤْمِنِ يَوْمَ الْقِيَامَةِ صَدَقَتُهُ.",
     narrator: "Uqbah ibn Amir",
     isnad: "Abu al-Khayr Marthad ibn 'Abdillah al-Yazani > Ibn Lahi'ah > Qutaybah ibn Sa'id > Ahmad ibn Hanbal",
     source: "Musnad Ahmad",
@@ -202,7 +180,6 @@ export const hadiths: Hadith[] = [
   {
     id: 23,
     text: "Allah does not look at your forms and your possessions, but He looks at your hearts and your deeds.",
-    arabic: "إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ.",
     narrator: "Abu Huraira",
     isnad: "Shurayh ibn Hani > Abu 'Uthman al-Nahdi > Dawud ibn Abi Hind > Isma'il ibn Ja'far > Muslim",
     source: "Sahih Muslim 2564",
@@ -211,7 +188,6 @@ export const hadiths: Hadith[] = [
   {
     id: 24,
     text: "The best among you is he who learns the Qur'an and teaches it.",
-    arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ.",
     narrator: "Uthman ibn Affan",
     isnad: "Abu 'Abd al-Rahman al-Sulami > 'Asim > Shu'bah > 'Uthman ibn Abi Shaybah > Al-Bukhari",
     source: "Sahih al-Bukhari 5027",
@@ -220,7 +196,6 @@ export const hadiths: Hadith[] = [
   {
     id: 25,
     text: "Riches are not from an abundance of worldly goods, but from a contented mind.",
-    arabic: "لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ، وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ.",
     narrator: "Abu Huraira",
     isnad: "Sa'id ibn al-Musayyib > Abu Salama > Hammam ibn Munabbih > Ma'mar > Al-Bukhari",
     source: "Sahih al-Bukhari 6446, Sahih Muslim 1051",
