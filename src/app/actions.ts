@@ -2,10 +2,7 @@
 
 import { explainHadith } from "@/ai/flows/explain-hadith-interpretations";
 import { compareHadiths } from "@/ai/flows/compare-hadiths-flow";
-import { categorizeHadithThemes, type CategorizeHadithThemesOutput } from "@/ai/flows/categorize-hadith-themes";
 import { generateAudio } from "@/ai/flows/generate-audio-flow";
-import { analyzeThemes } from "@/ai/flows/thematic-analysis-flow";
-import { semanticSearch } from "@/ai/flows/semantic-search-flow";
 import { 
     addFavorite as dbAddFavorite, 
     removeFavorite as dbRemoveFavorite,
@@ -35,21 +32,6 @@ export async function getHadithComparison(hadiths: Hadith[]) {
     }
 }
 
-export async function getHadithCategory(hadithText: string, existingCategories: string[]): Promise<CategorizeHadithThemesOutput> {
-    try {
-        const result = await categorizeHadithThemes({ hadithText, existingCategories });
-        return result;
-    } catch (error) {
-        console.error("Error getting hadith category:", error);
-        // This is a bit of a hack to fit the error into the return type
-        return {
-            category: 'Error',
-            conflictDetected: false,
-            suggestedCategory: `I am sorry, but I was unable to categorize this hadith. This could be due to a temporary issue with the service. Please try again later.`
-        };
-    }
-}
-
 export async function getHadithAudio(text: string) {
   try {
     const result = await generateAudio({ text });
@@ -59,27 +41,6 @@ export async function getHadithAudio(text: string) {
     return "I am sorry, but I was unable to generate audio for this explanation at this time. This could be due to a temporary issue with the service. Please try again later.";
   }
 }
-
-export async function getThematicAnalysis(hadiths: Hadith[]) {
-    try {
-        const result = await analyzeThemes({ hadiths });
-        return result.analysis;
-    } catch (error) {
-        console.error("Error getting thematic analysis:", error);
-        return "I am sorry, but I was unable to generate a thematic analysis at this time. This could be due to a temporary issue with the service. Please try again later.";
-    }
-}
-
-export async function getSemanticSearchResults(query: string) {
-    try {
-        const result = await semanticSearch({ query });
-        return result.hadithIds;
-    } catch (error) {
-        console.error("Error getting semantic search results:", error);
-        return [];
-    }
-}
-
 
 export async function addFavorite(userId: string, hadithId: number) {
     try {

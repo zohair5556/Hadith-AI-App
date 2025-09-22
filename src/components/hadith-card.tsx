@@ -85,13 +85,15 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
 
   return (
     <Card className="flex flex-col h-full hover:shadow-md transition-shadow duration-300">
-       <CardHeader className="flex-row justify-between items-center">
+       <CardHeader className="flex-row justify-between items-start">
+        <div className="flex-1">
         {category && Icon && (
              <Badge variant="secondary" className="capitalize">
               <Icon className="mr-1.5 h-3.5 w-3.5" />
               {category.name}
             </Badge>
         )}
+        </div>
         {showFavoriteButton && (
           <TooltipProvider>
               <Tooltip>
@@ -99,7 +101,7 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
                       <Button 
                         variant="ghost" 
                         size="icon" 
-                        className="h-8 w-8 text-muted-foreground hover:text-accent"
+                        className="h-8 w-8 text-muted-foreground hover:text-accent flex-shrink-0"
                         onClick={handleFavoriteToggle}
                         disabled={isTogglingFavorite || isFavoritesLoading}
                       >

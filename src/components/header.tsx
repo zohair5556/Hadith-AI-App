@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
 import { ThemeToggleButton } from './theme-toggle-button';
-import { SidebarTrigger } from './ui/sidebar';
+import { Logo } from './ui/logo';
 
 
 export function Header() {
@@ -38,13 +38,25 @@ export function Header() {
     <header className="py-4 px-4 md:px-6 border-b bg-card sticky top-0 z-10">
       <div className="container mx-auto flex items-center justify-between gap-3">
          <div className="flex items-center gap-2">
-            <SidebarTrigger />
-            <h1 className="text-xl font-bold font-headline tracking-tight hidden sm:block">
-                Hadith
-            </h1>
+            <Link href="/" className="flex items-center gap-3">
+              <Logo />
+              <h1 className="text-xl font-bold font-headline tracking-tight">
+                  Hadith
+              </h1>
+            </Link>
         </div>
           
           <div className="flex items-center gap-2">
+             <nav className="hidden md:flex gap-4">
+              <Button variant="ghost" asChild>
+                <Link href="/dashboard">Dashboard</Link>
+              </Button>
+               {user && (
+                <Button variant="ghost" asChild>
+                  <Link href="/favorites">My Favorites</Link>
+                </Button>
+              )}
+            </nav>
             <ThemeToggleButton />
             <div className="w-px h-6 bg-border mx-2" />
             {loading ? (

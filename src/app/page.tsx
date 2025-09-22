@@ -114,8 +114,11 @@ export default function Home() {
 
   const onFavoriteChange = (hadithId: number, isFavorited: boolean) => {
     if (isFavorited) {
-      const fav = { id: hadithId, note: '', addedAt: new Date() };
-      setFavoriteHadiths(prev => new Map(prev).set(hadithId, fav));
+      const hadith = filteredHadiths.find(h => h.id === hadithId);
+      if(hadith) {
+        const fav: FavoriteHadith = { ...hadith, note: '', addedAt: new Date() };
+        setFavoriteHadiths(prev => new Map(prev).set(hadithId, fav));
+      }
     } else {
       setFavoriteHadiths(prev => {
         const newMap = new Map(prev);
