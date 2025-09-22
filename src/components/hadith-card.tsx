@@ -8,9 +8,15 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
-import { MessageSquareQuote } from 'lucide-react';
+import { MessageSquareQuote, Network } from 'lucide-react';
 import { Separator } from './ui/separator';
 import Link from 'next/link';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 type HadithCardProps = {
   hadith: Hadith;
@@ -65,10 +71,26 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected }: HadithCa
               Compare
             </Label>
         </div>
-        <Button variant="outline" size="sm" onClick={onExplain}>
-          <MessageSquareQuote className="mr-2 h-4 w-4" />
-          Explain
-        </Button>
+        <div className="flex items-center gap-2">
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Network className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="top" align="center" className="max-w-xs">
+                  <p className="font-bold mb-1">Isnad (Chain of Narration)</p>
+                  <p className="text-xs text-muted-foreground">{hadith.isnad}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+
+            <Button variant="outline" size="sm" onClick={onExplain}>
+              <MessageSquareQuote className="mr-2 h-4 w-4" />
+              Explain
+            </Button>
+        </div>
       </CardFooter>
     </Card>
   );

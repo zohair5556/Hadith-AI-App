@@ -10,6 +10,7 @@ export type Hadith = {
   id: number;
   text: string;
   narrator: string;
+  isnad: string;
   source: string;
   categorySlug: string;
 };
