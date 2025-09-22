@@ -132,7 +132,7 @@ export default function Home() {
     <div className="flex-1 p-4 md:p-8">
         <section className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold font-headline mb-2">
-            Discover the Wisdom of Prophetic Traditions
+            Hadith
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Search, compare, and understand hadith from various collections with AI-powered insights.
