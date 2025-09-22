@@ -18,11 +18,21 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 
-if (process.env.NODE_ENV === 'development' && typeof window !== 'undefined' && !(auth as any)._isInitialized) {
-    // Point to the emulators running on localhost.
-    // Make sure you have the emulators running.
-    // connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-    // connectFirestoreEmulator(db, '127.0.0.1', 8080);
+if (process.env.NODE_ENV === 'development' && typeof window !== 'undefined') {
+    // Check if emulators are running by fetching their config
+    fetch('http://127.0.0.1:9099').then(res => {
+      if (res.ok && !(auth as any)._isInitialized) {
+        console.log("Connecting to Firebase Auth emulator");
+        connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+      }
+    }).catch(() => {/* Emulator not running */});
+
+    fetch('http://127.0.0.1:8080').then(res => {
+         if (res.ok && !(db as any)._isInitialized) {
+            console.log("Connecting to Firestore emulator");
+            connectFirestoreEmulator(db, '127.0.0.1', 8080);
+         }
+    }).catch(() => {/* Emulator not running */});
 }
 
 
