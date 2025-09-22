@@ -10,7 +10,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-3">
           <Logo />
           <h1 className="text-xl font-bold font-headline tracking-tight">
-            Hadith Harmonizer
+            Hadith
           </h1>
         </Link>
         <nav>

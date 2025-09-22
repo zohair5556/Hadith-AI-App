@@ -3,7 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Hadith Harmonizer',
+  title: 'Hadith',
   description: 'Curate, search, and understand hadith with AI-powered tools.',
 };
 
