@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
+import { ThemeToggleButton } from './theme-toggle-button';
 
 
 export function Header() {
@@ -45,32 +46,33 @@ export function Header() {
         <nav className="hidden md:flex items-center gap-2">
            <Button asChild variant="ghost">
             <Link href="/dashboard">
-              <LayoutDashboard />
+              <LayoutDashboard className="size-4" />
               <span className="ml-2">Dashboard</span>
             </Link>
           </Button>
           <Button asChild variant="ghost">
             <Link href="/thematic-analysis">
-              <BrainCircuit />
+              <BrainCircuit className="size-4" />
               <span className="ml-2">Thematic Analysis</span>
             </Link>
           </Button>
           <Button asChild variant="ghost">
             <Link href="/categorize">
-              <BookCopy />
+              <BookCopy className="size-4" />
               <span className="ml-2">AI Categorizer</span>
             </Link>
           </Button>
           {user && (
             <Button asChild variant="ghost">
               <Link href="/favorites">
-                <Star />
+                <Star className="size-4" />
                 <span className="ml-2">My Favorites</span>
               </Link>
             </Button>
           )}
           </nav>
           <div className="flex items-center gap-2">
+            <ThemeToggleButton />
             <div className="w-px h-6 bg-border mx-2" />
             {loading ? (
               <Button variant="ghost" size="icon" className="rounded-full">
