@@ -105,7 +105,7 @@ export default function ThematicAnalysisPage() {
       <main className="p-4 md:p-8">
         <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold font-headline mb-2 text-center">
-                AI Thematic Analysis
+                Thematic Analysis
             </h2>
             <p className="text-lg text-muted-foreground text-center mb-8">
                 Discover the underlying themes connecting the selected hadiths.
