@@ -38,7 +38,9 @@ export function FavoriteHadithCard({ hadith, onNoteSave }: FavoriteHadithCardPro
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
-        <CardTitle className="text-lg font-normal italic">&ldquo;{hadith.text}&rdquo;</CardTitle>
+        <blockquote className="italic text-lg">
+            &ldquo;{hadith.text}&rdquo;
+        </blockquote>
         <p className="text-sm text-muted-foreground pt-2">- {hadith.narrator}</p>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col">
@@ -52,13 +54,13 @@ export function FavoriteHadithCard({ hadith, onNoteSave }: FavoriteHadithCardPro
           className="flex-1 text-base bg-muted/50"
         />
       </CardContent>
-      <CardFooter className="flex justify-between items-center bg-muted/20">
+      <CardFooter className="flex justify-between items-center bg-muted/20 py-3 px-4">
          <p className="text-xs text-muted-foreground">
            Added {formatDistanceToNow(hadith.addedAt, { addSuffix: true })}
         </p>
         <Button onClick={handleSave} disabled={isSaving || !hasChanged} size="sm">
           {isSaving ? <LoaderCircle className="animate-spin" /> : <Save />}
-          {isSaving ? 'Saving...' : 'Save Note'}
+          <span className="ml-2">{isSaving ? 'Saving...' : 'Save Note'}</span>
         </Button>
       </CardFooter>
     </Card>

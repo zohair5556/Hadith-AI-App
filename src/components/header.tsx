@@ -42,73 +42,75 @@ export function Header() {
             Hadith
           </h1>
         </Link>
-        <nav className="flex items-center gap-2">
-           <Button asChild variant="outline">
+        <nav className="hidden md:flex items-center gap-2">
+           <Button asChild variant="ghost">
             <Link href="/dashboard">
               <LayoutDashboard />
-              Dashboard
+              <span className="ml-2">Dashboard</span>
             </Link>
           </Button>
-          <Button asChild variant="outline">
+          <Button asChild variant="ghost">
             <Link href="/thematic-analysis">
               <BrainCircuit />
-              Thematic Analysis
+              <span className="ml-2">Thematic Analysis</span>
             </Link>
           </Button>
-          <Button asChild variant="outline">
+          <Button asChild variant="ghost">
             <Link href="/categorize">
               <BookCopy />
-              AI Categorizer
+              <span className="ml-2">AI Categorizer</span>
             </Link>
           </Button>
           {user && (
-            <Button asChild variant="outline">
+            <Button asChild variant="ghost">
               <Link href="/favorites">
                 <Star />
-                My Favorites
+                <span className="ml-2">My Favorites</span>
               </Link>
             </Button>
           )}
-          <div className="w-px h-6 bg-border mx-2" />
-          {loading ? (
-             <Button variant="ghost" size="icon" className="rounded-full">
-                <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
-            </Button>
-          ) : user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full">
-                   <Avatar className="h-8 w-8">
-                        <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
-                    </Avatar>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href="/profile">
-                    <User className="mr-2 h-4 w-4" />
-                    <span>Profile</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleLogout}>
-                  <LogIn className="mr-2 h-4 w-4" />
-                  <span>Logout</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-             <>
-                <Button asChild>
-                    <Link href="/login">Login</Link>
-                </Button>
-                <Button asChild variant="secondary">
-                    <Link href="/signup">Sign Up</Link>
-                </Button>
-             </>
-          )}
-        </nav>
+          </nav>
+          <div className="flex items-center gap-2">
+            <div className="w-px h-6 bg-border mx-2" />
+            {loading ? (
+              <Button variant="ghost" size="icon" className="rounded-full">
+                  <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
+              </Button>
+            ) : user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="rounded-full">
+                    <Avatar className="h-8 w-8">
+                          <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
+                      </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/profile">
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Profile</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleLogout}>
+                    <LogIn className="mr-2 h-4 w-4" />
+                    <span>Logout</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <>
+                  <Button asChild>
+                      <Link href="/login">Login</Link>
+                  </Button>
+                  <Button asChild variant="secondary">
+                      <Link href="/signup">Sign Up</Link>
+                  </Button>
+              </>
+            )}
+          </div>
       </div>
     </header>
   );
