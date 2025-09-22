@@ -4,7 +4,8 @@ import { AuthProvider } from '@/context/auth-context';
 import { ThemeProvider } from '@/context/theme-context';
 import './globals.css';
 import { Header } from '@/components/header';
-import { Sidebar } from '@/components/sidebar';
+import Link from 'next/link';
+import { Logo } from '@/components/ui/logo';
 
 export const metadata: Metadata = {
   title: 'Hadith',
@@ -29,14 +30,11 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <ThemeProvider>
           <AuthProvider>
-            <div className="md:grid md:grid-cols-[240px_1fr] min-h-screen">
-              <Sidebar />
-              <div className="flex flex-col">
-                <Header />
-                <main className="flex-1 bg-background">
-                  {children}
-                </main>
-              </div>
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-1">
+                {children}
+              </main>
             </div>
           </AuthProvider>
         </ThemeProvider>
