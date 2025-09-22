@@ -4,7 +4,6 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/auth-context';
-import { Header } from '@/components/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -33,26 +32,21 @@ export default function ProfilePage() {
 
   if (loading || !user) {
     return (
-        <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-1 flex items-center justify-center">
-                <Card className="w-full max-w-sm">
-                    <CardHeader className="items-center">
-                        <Skeleton className="h-24 w-24 rounded-full" />
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <Skeleton className="h-4 w-3/4 mx-auto" />
-                        <Skeleton className="h-10 w-full" />
-                    </CardContent>
-                </Card>
-            </main>
-        </div>
+        <main className="flex-1 flex items-center justify-center">
+            <Card className="w-full max-w-sm">
+                <CardHeader className="items-center">
+                    <Skeleton className="h-24 w-24 rounded-full" />
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <Skeleton className="h-4 w-3/4 mx-auto" />
+                    <Skeleton className="h-10 w-full" />
+                </CardContent>
+            </Card>
+        </main>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
       <main className="flex-1 flex items-center justify-center">
         <Card className="w-full max-w-sm">
           <CardHeader className="items-center">
@@ -71,6 +65,5 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
       </main>
-    </div>
   );
 }

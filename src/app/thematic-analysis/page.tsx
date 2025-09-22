@@ -4,7 +4,6 @@ import * as React from 'react';
 import {useState, useMemo} from 'react';
 import {hadiths} from '@/lib/hadith-data';
 import type {Hadith} from '@/lib/types';
-import {Header} from '@/components/header';
 import {HadithCard} from '@/components/hadith-card';
 import {Button} from '@/components/ui/button';
 import {BrainCircuit, X} from 'lucide-react';
@@ -31,8 +30,6 @@ export default function ThematicAnalysisPage() {
   }, [selectedIds]);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
       <main className="flex-1">
         <div className="container mx-auto px-4 md:px-6 py-8">
           <section className="text-center mb-12">
@@ -56,7 +53,6 @@ export default function ThematicAnalysisPage() {
             ))}
           </div>
         </div>
-      </main>
 
       {selectedIds.size > 0 && (
          <div className="sticky bottom-4 inset-x-0 flex justify-center z-20">
@@ -90,6 +86,6 @@ export default function ThematicAnalysisPage() {
         open={isAnalysisOpen}
         onOpenChange={setAnalysisOpen}
       />
-    </div>
+      </main>
   );
 }

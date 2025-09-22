@@ -1,6 +1,5 @@
 'use client';
 
-import {Header} from '@/components/header';
 import {hadiths} from '@/lib/hadith-data';
 import {categories} from '@/lib/categories';
 import {narrators} from '@/lib/narrators';
@@ -39,8 +38,6 @@ export default function DashboardPage() {
 
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
       <main className="flex-1">
         <div className="container mx-auto px-4 md:px-6 py-8">
           <section className="text-center mb-12">
@@ -89,6 +86,5 @@ export default function DashboardPage() {
           </div>
         </div>
       </main>
-    </div>
   );
 }

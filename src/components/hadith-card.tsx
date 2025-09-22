@@ -28,9 +28,9 @@ type HadithCardProps = {
   onExplain: () => void;
   onSelect: (isSelected: boolean) => void;
   isSelected: boolean;
-  isFavorite: boolean;
-  onFavoriteChange: (hadithId: number, isFavorited: boolean) => void;
-  isFavoritesLoading: boolean;
+  isFavorite?: boolean;
+  onFavoriteChange?: (hadithId: number, isFavorited: boolean) => void;
+  isFavoritesLoading?: boolean;
 };
 
 export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite, onFavoriteChange, isFavoritesLoading }: HadithCardProps) {
@@ -56,6 +56,8 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
       });
       return;
     }
+
+    if (!onFavoriteChange) return;
     
     setIsTogglingFavorite(true);
     try {
@@ -79,6 +81,8 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
     }
   };
 
+  const showFavoriteButton = onFavoriteChange !== undefined;
+
   return (
     <Card className="flex flex-col h-full hover:shadow-md transition-shadow duration-300">
        <CardHeader className="flex-row justify-between items-center">
@@ -88,28 +92,30 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
               {category.name}
             </Badge>
         )}
-         <TooltipProvider>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-8 w-8 text-muted-foreground hover:text-accent"
-                      onClick={handleFavoriteToggle}
-                      disabled={isTogglingFavorite || isFavoritesLoading}
-                    >
-                      {isTogglingFavorite ? (
-                        <LoaderCircle className="animate-spin" />
-                      ) : (
-                        <Star className={isFavorite ? 'fill-accent text-accent' : ''} />
-                      )}
-                    </Button>
-                </TooltipTrigger>
-                <TooltipContent side="top">
-                    <p>{isFavorite ? 'Remove from favorites' : 'Add to favorites'}</p>
-                </TooltipContent>
-            </Tooltip>
-        </TooltipProvider>
+        {showFavoriteButton && (
+          <TooltipProvider>
+              <Tooltip>
+                  <TooltipTrigger asChild>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 text-muted-foreground hover:text-accent"
+                        onClick={handleFavoriteToggle}
+                        disabled={isTogglingFavorite || isFavoritesLoading}
+                      >
+                        {isTogglingFavorite ? (
+                          <LoaderCircle className="animate-spin" />
+                        ) : (
+                          <Star className={isFavorite ? 'fill-accent text-accent' : ''} />
+                        )}
+                      </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="top">
+                      <p>{isFavorite ? 'Remove from favorites' : 'Add to favorites'}</p>
+                  </TooltipContent>
+              </Tooltip>
+          </TooltipProvider>
+        )}
       </CardHeader>
       <CardContent className="flex-1">
         <blockquote className="italic text-lg">

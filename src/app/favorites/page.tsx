@@ -4,10 +4,8 @@ import * as React from 'react';
 import { useAuth } from '@/context/auth-context';
 import { useRouter } from 'next/navigation';
 import { getFavoriteHadiths, updateNote } from '../actions';
-import { Header } from '@/components/header';
 import { FavoriteHadithCard } from '@/components/favorite-hadith-card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FavoriteHadith } from '@/lib/types';
@@ -105,8 +103,6 @@ export default function FavoritesPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
       <main className="flex-1">
         <div className="container mx-auto px-4 md:px-6 py-8">
           <section className="text-center mb-12">
@@ -120,6 +116,5 @@ export default function FavoritesPage() {
           {renderContent()}
         </div>
       </main>
-    </div>
   );
 }

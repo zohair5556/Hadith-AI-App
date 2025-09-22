@@ -1,6 +1,5 @@
 'use client';
 
-import {Header} from '@/components/header';
 import {HadithCard} from '@/components/hadith-card';
 import {HadithExplanationDialog} from '@/components/hadith-explanation-dialog';
 import {hadiths} from '@/lib/hadith-data';
@@ -40,8 +39,6 @@ export default function NarratorPage({params}: NarratorPageProps) {
 
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
       <main className="flex-1">
         <div className="container mx-auto px-4 md:px-6 py-8">
           <section className="text-center mb-12">
@@ -71,13 +68,12 @@ export default function NarratorPage({params}: NarratorPageProps) {
             </div>
           )}
         </div>
-      </main>
 
       <HadithExplanationDialog
         hadith={explainingHadith}
         open={!!explainingHadith}
         onOpenChange={() => setExplainingHadith(null)}
       />
-    </div>
+      </main>
   );
 }

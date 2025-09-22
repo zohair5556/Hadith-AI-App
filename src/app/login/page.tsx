@@ -26,7 +26,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Header } from '@/components/header';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
 
@@ -64,8 +63,6 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
       <main className="flex-1 flex items-center justify-center">
         <Card className="w-full max-w-sm">
           <CardHeader>
@@ -122,6 +119,5 @@ export default function LoginPage() {
           </CardContent>
         </Card>
       </main>
-    </div>
   );
 }
