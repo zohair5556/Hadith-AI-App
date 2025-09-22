@@ -9,6 +9,7 @@ import {
   BrainCircuit,
   Star,
   Home,
+  Search,
 } from 'lucide-react';
 import {
   SidebarHeader,
@@ -61,6 +62,14 @@ export function AppSidebar() {
                     <Link href="/dashboard">
                         <LayoutDashboard />
                         <span>Dashboard</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={isActive('/ai-search')} tooltip="AI Search">
+                    <Link href="/ai-search">
+                        <Search />
+                        <span>AI Search</span>
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
