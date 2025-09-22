@@ -13,3 +13,10 @@ export type Hadith = {
   source: string;
   categorySlug: string;
 };
+
+export type Narrator = {
+    id: number;
+    name: string;
+    slug: string;
+    bio: string;
+};

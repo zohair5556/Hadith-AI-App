@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Logo } from '@/components/ui/logo';
 import { Button } from '@/components/ui/button';
-import { BookCopy } from 'lucide-react';
+import { BookCopy, LayoutDashboard, BrainCircuit } from 'lucide-react';
 
 export function Header() {
   return (
@@ -13,7 +13,19 @@ export function Header() {
             Hadith
           </h1>
         </Link>
-        <nav>
+        <nav className="flex items-center gap-2">
+           <Button asChild variant="outline">
+            <Link href="/dashboard">
+              <LayoutDashboard />
+              Dashboard
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/thematic-analysis">
+              <BrainCircuit />
+              Thematic Analysis
+            </Link>
+          </Button>
           <Button asChild variant="outline">
             <Link href="/categorize">
               <BookCopy />

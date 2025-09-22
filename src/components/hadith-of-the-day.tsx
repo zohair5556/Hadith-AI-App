@@ -1,6 +1,8 @@
 "use client";
 
 import type { Hadith } from "@/lib/types";
+import { narrators } from "@/lib/narrators";
+import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "./ui/card";
 import { Button } from "./ui/button";
 import { MessageSquareQuote, Star } from "lucide-react";
@@ -12,6 +14,8 @@ type HadithOfTheDayCardProps = {
 };
 
 export function HadithOfTheDayCard({ hadith, onExplain }: HadithOfTheDayCardProps) {
+  const narrator = narrators.find(n => n.name === hadith.narrator);
+
   return (
     <Card className="bg-gradient-to-br from-primary/10 to-background border-primary/20 shadow-lg">
       <CardHeader>
@@ -24,7 +28,11 @@ export function HadithOfTheDayCard({ hadith, onExplain }: HadithOfTheDayCardProp
         <blockquote className="italic text-lg text-foreground">
           <p>&ldquo;{hadith.text}&rdquo;</p>
         </blockquote>
-        <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+         {narrator ? (
+            <Link href={`/narrators/${narrator.slug}`} className="text-sm text-muted-foreground mt-4 hover:underline">- {hadith.narrator}</Link>
+        ) : (
+            <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+        )}
       </CardContent>
       <CardFooter className="flex justify-between items-center">
         <Badge variant="outline" className="text-xs">{hadith.source}</Badge>

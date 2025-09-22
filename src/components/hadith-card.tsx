@@ -2,13 +2,15 @@
 
 import type { Hadith } from '@/lib/types';
 import { categories } from '@/lib/categories';
+import { narrators } from '@/lib/narrators';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
-import { MessageSquareQuote, Check } from 'lucide-react';
+import { MessageSquareQuote } from 'lucide-react';
 import { Separator } from './ui/separator';
+import Link from 'next/link';
 
 type HadithCardProps = {
   hadith: Hadith;
@@ -19,6 +21,7 @@ type HadithCardProps = {
 
 export function HadithCard({ hadith, onExplain, onSelect, isSelected }: HadithCardProps) {
   const category = categories.find((c) => c.slug === hadith.categorySlug);
+  const narrator = narrators.find((n) => n.name === hadith.narrator);
   const Icon = category?.icon;
 
   const handleCheckedChange = (checked: boolean | 'indeterminate') => {
@@ -41,7 +44,11 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected }: HadithCa
         <blockquote className="italic text-lg">
           <p>&ldquo;{hadith.text}&rdquo;</p>
         </blockquote>
-        <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+        {narrator ? (
+            <Link href={`/narrators/${narrator.slug}`} className="text-sm text-muted-foreground mt-4 hover:underline">- {hadith.narrator}</Link>
+        ) : (
+            <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+        )}
       </CardContent>
       <Separator className="my-0" />
       <CardFooter className="flex justify-between items-center p-4 bg-muted/50">

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import type { Hadith } from '@/lib/types';
-import { getHadithExplanation } from '@/app/actions';
+import { getHadithExplanation, getHadithAudio } from '@/app/actions';
 import {
   Dialog,
   DialogContent,
@@ -13,7 +13,8 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Terminal } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Terminal, Volume2, LoaderCircle } from 'lucide-react';
 
 type HadithExplanationDialogProps = {
   hadith: Hadith | null;
@@ -25,13 +26,21 @@ export function HadithExplanationDialog({ hadith, open, onOpenChange }: HadithEx
   const [explanation, setExplanation] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [audioDataUri, setAudioDataUri] = useState<string | null>(null);
+  const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
 
   useEffect(() => {
     if (open && hadith) {
+      // Reset states on open
+      setExplanation('');
+      setError(null);
+      setAudioDataUri(null);
+      setAudioError(null);
+      setIsGeneratingAudio(false);
+
       const fetchExplanation = async () => {
         setIsLoading(true);
-        setError(null);
-        setExplanation('');
         const result = await getHadithExplanation(hadith.text);
         if (result.startsWith('I am sorry')) {
             setError(result);
@@ -43,6 +52,21 @@ export function HadithExplanationDialog({ hadith, open, onOpenChange }: HadithEx
       fetchExplanation();
     }
   }, [open, hadith]);
+
+  const handleListen = async () => {
+    if (!explanation) return;
+    setIsGeneratingAudio(true);
+    setAudioError(null);
+    setAudioDataUri(null);
+
+    const result = await getHadithAudio(explanation);
+    if (result.startsWith('data:audio/wav;base64,')) {
+        setAudioDataUri(result);
+    } else {
+        setAudioError(result);
+    }
+    setIsGeneratingAudio(false);
+  }
 
   const renderContent = () => {
     if (isLoading) {
@@ -85,7 +109,37 @@ export function HadithExplanationDialog({ hadith, open, onOpenChange }: HadithEx
             AI-generated insights based on classic sources.
           </DialogDescription>
         </DialogHeader>
+
         {renderContent()}
+
+        <div className="mt-4 flex flex-col gap-4">
+            {explanation && !error && (
+                <div className='flex items-center gap-4'>
+                     <Button onClick={handleListen} disabled={isGeneratingAudio}>
+                        {isGeneratingAudio ? (
+                            <LoaderCircle className="animate-spin" />
+                        ) : (
+                            <Volume2 />
+                        )}
+                        {isGeneratingAudio ? 'Generating...' : 'Listen to Explanation'}
+                    </Button>
+                </div>
+            )}
+            {audioDataUri && (
+                <audio controls autoPlay src={audioDataUri} className="w-full">
+                    Your browser does not support the audio element.
+                </audio>
+            )}
+            {audioError && (
+                 <Alert variant="destructive">
+                    <Terminal className="h-4 w-4" />
+                    <AlertTitle>Audio Error</AlertTitle>
+                    <AlertDescription>
+                        {audioError}
+                    </AlertDescription>
+                </Alert>
+            )}
+        </div>
       </DialogContent>
     </Dialog>
   );

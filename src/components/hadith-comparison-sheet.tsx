@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import type { Hadith } from '@/lib/types';
+import { narrators } from '@/lib/narrators';
 import { getHadithComparison } from '@/app/actions';
+import Link from 'next/link';
 import {
   Sheet,
   SheetContent,
@@ -62,18 +64,24 @@ export function HadithComparisonSheet({
               </SheetDescription>
             </SheetHeader>
             <div className={`grid grid-cols-1 md:grid-cols-${hadiths.length > 1 ? '2' : '1'} lg:grid-cols-${hadiths.length} gap-6 p-4`}>
-              {hadiths.map((hadith) => (
+              {hadiths.map((hadith) => {
+                 const narrator = narrators.find(n => n.name === hadith.narrator);
+                return (
                 <div key={hadith.id} className="bg-muted/50 p-6 rounded-lg">
                   <blockquote className="italic">
                     <p>&ldquo;{hadith.text}&rdquo;</p>
                   </blockquote>
-                  <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+                   {narrator ? (
+                        <Link href={`/narrators/${narrator.slug}`} className="text-sm text-muted-foreground mt-4 hover:underline">- {hadith.narrator}</Link>
+                    ) : (
+                        <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+                    )}
                   <Separator className="my-4" />
                   <div className="text-xs text-muted-foreground space-y-2">
                     <p><Badge variant="outline">Source</Badge> {hadith.source}</p>
                   </div>
                 </div>
-              ))}
+              )})}
             </div>
 
             <div className="p-4">
