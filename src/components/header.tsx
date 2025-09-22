@@ -1,11 +1,10 @@
-// src/components/header.tsx
 'use client';
 
 import * as React from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/auth-context';
 import { Button } from '@/components/ui/button';
-import { User, LogIn } from 'lucide-react';
+import { User, LogIn, Menu } from 'lucide-react';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import {
   DropdownMenu,
@@ -17,8 +16,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
 import { ThemeToggleButton } from './theme-toggle-button';
-import { Logo } from './ui/logo';
-
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { SidebarContent } from './sidebar';
 
 export function Header() {
   const { user, loading, logout } = useAuth();
@@ -35,28 +34,26 @@ export function Header() {
   };
   
   return (
-    <header className="py-4 px-4 md:px-6 border-b bg-card sticky top-0 z-10">
-      <div className="container mx-auto flex items-center justify-between gap-3">
-         <div className="flex items-center gap-2">
-            <Link href="/" className="flex items-center gap-3">
-              <Logo />
-              <h1 className="text-xl font-bold font-headline tracking-tight">
-                  Hadith
-              </h1>
-            </Link>
+    <header className="flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 sticky top-0 z-30">
+        <div className="md:hidden">
+            <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="outline" size="icon">
+                        <Menu />
+                        <span className="sr-only">Toggle navigation menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="p-0">
+                    <SidebarContent />
+                </SheetContent>
+            </Sheet>
+        </div>
+
+        <div className="w-full flex-1">
+           {/* Can add a global search here if needed */}
         </div>
           
-          <div className="flex items-center gap-2">
-             <nav className="hidden md:flex gap-4">
-              <Button variant="ghost" asChild>
-                <Link href="/dashboard">Dashboard</Link>
-              </Button>
-               {user && (
-                <Button variant="ghost" asChild>
-                  <Link href="/favorites">My Favorites</Link>
-                </Button>
-              )}
-            </nav>
+        <div className="flex items-center gap-2">
             <ThemeToggleButton />
             <div className="w-px h-6 bg-border mx-2" />
             {loading ? (
@@ -89,16 +86,15 @@ export function Header() {
               </DropdownMenu>
             ) : (
               <>
-                  <Button asChild>
+                  <Button asChild size="sm">
                       <Link href="/login">Login</Link>
                   </Button>
-                  <Button asChild variant="secondary">
+                  <Button asChild variant="secondary" size="sm">
                       <Link href="/signup">Sign Up</Link>
                   </Button>
               </>
             )}
           </div>
-      </div>
-    </header>
+      </header>
   );
 }

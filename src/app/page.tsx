@@ -129,8 +129,7 @@ export default function Home() {
   };
 
   return (
-    <main className="flex-1">
-      <div className="container mx-auto px-4 md:px-6 py-8">
+    <div className="flex-1 p-4 md:p-8">
         <section className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold font-headline mb-2">
             Discover the Wisdom of Prophetic Traditions
@@ -141,7 +140,7 @@ export default function Home() {
         </section>
 
         {hadithOfTheDay && (
-          <div className="mb-12">
+          <div className="mb-12 max-w-4xl mx-auto">
             <HadithOfTheDayCard 
               hadith={hadithOfTheDay} 
               onExplain={() => setExplainingHadith(hadithOfTheDay)}
@@ -152,7 +151,7 @@ export default function Home() {
           </div>
         )}
 
-        <div className="mb-8 p-4 border rounded-lg bg-card space-y-4">
+        <div className="mb-8 p-4 border rounded-lg bg-card space-y-4 max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <p className="text-sm font-medium mb-2">Filter by Narrator</p>
@@ -203,7 +202,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {filteredHadiths.map((hadith) => (
             <HadithCard
               key={hadith.id}
@@ -224,7 +223,6 @@ export default function Home() {
             <p>Try a different keyword or clear the filters.</p>
           </div>
         )}
-      </div>
 
     {selectedIds.size > 0 && (
       <div className="sticky bottom-4 inset-x-0 flex justify-center z-20">
@@ -264,6 +262,6 @@ export default function Home() {
       open={isComparisonOpen}
       onOpenChange={setComparisonOpen}
     />
-    </main>
+    </div>
   );
 }

@@ -2,7 +2,10 @@
 
 import { explainHadith } from "@/ai/flows/explain-hadith-interpretations";
 import { compareHadiths } from "@/ai/flows/compare-hadiths-flow";
+import { categorizeHadithThemes, type CategorizeHadithThemesOutput } from "@/ai/flows/categorize-hadith-themes";
 import { generateAudio } from "@/ai/flows/generate-audio-flow";
+import { analyzeThemes, type AnalyzeThemesOutput } from "@/ai/flows/thematic-analysis-flow";
+import { semanticSearch, type SemanticSearchOutput } from "@/ai/flows/semantic-search-flow";
 import { 
     addFavorite as dbAddFavorite, 
     removeFavorite as dbRemoveFavorite,
@@ -10,6 +13,8 @@ import {
     updateNote as dbUpdateNote
 } from "@/lib/firestore";
 import type { Hadith, FavoriteHadith } from "@/lib/types";
+import { hadiths as allHadiths } from "@/lib/hadith-data";
+
 
 export async function getHadithExplanation(hadithText: string) {
   try {
@@ -79,5 +84,38 @@ export async function updateNote(userId: string, hadithId: number, note: string)
     } catch (error) {
         console.error("Error updating note:", error);
         return { success: false, error: "Failed to update note." };
+    }
+}
+
+
+export async function getCategorization(hadithText: string): Promise<CategorizeHadithThemesOutput | { error: string }> {
+  try {
+    const result = await categorizeHadithThemes({ hadithText });
+    return result;
+  } catch (error) {
+    console.error("Error getting hadith categorization:", error);
+    return { error: "I am sorry, but I was unable to categorize this hadith at this time." };
+  }
+}
+
+
+export async function getThematicAnalysis(hadiths: Hadith[]): Promise<AnalyzeThemesOutput | { error: string }> {
+  try {
+    const result = await analyzeThemes({ hadiths: hadiths.map(({ id, text }) => ({ id, text })) });
+    return result;
+  } catch (error) {
+    console.error("Error getting thematic analysis:", error);
+    return { error: "I am sorry, but I was unable to analyze these hadiths at this time." };
+  }
+}
+
+export async function getSemanticSearchResults(query: string): Promise<SemanticSearchOutput | { error: string }> {
+    try {
+        const hadithsToSearch = allHadiths.map(({ id, text }) => ({ id, text }));
+        const result = await semanticSearch({ query, hadiths: hadithsToSearch });
+        return result;
+    } catch (error) {
+        console.error("Error performing semantic search:", error);
+        return { error: "I am sorry, but I was unable to perform a search at this time." };
     }
 }
