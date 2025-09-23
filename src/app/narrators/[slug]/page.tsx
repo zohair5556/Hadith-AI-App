@@ -1,3 +1,4 @@
+
 'use client';
 
 import {HadithCard} from '@/components/hadith-card';
@@ -5,7 +6,7 @@ import {HadithExplanationDialog} from '@/components/hadith-explanation-dialog';
 import {hadiths} from '@/lib/hadith-data';
 import {narrators} from '@/lib/narrators';
 import {notFound} from 'next/navigation';
-import {useState, useMemo, useEffect} from 'react';
+import {useState, useMemo, useEffect, useCallback} from 'react';
 import type {Hadith, FavoriteHadith} from '@/lib/types';
 import { useAuth } from '@/context/auth-context';
 import { getFavoriteHadiths } from '@/app/actions';
@@ -68,21 +69,21 @@ export default function NarratorPage({params}: NarratorPageProps) {
     // No-op for this page
   };
 
-  const onFavoriteChange = (hadithId: number, isFavorited: boolean) => {
-    const hadith = narratorHadiths.find(h => h.id === hadithId);
-    if (!hadith) return;
-    
-    if (isFavorited) {
-      const fav: FavoriteHadith = { ...hadith, note: '', addedAt: new Date() };
-      setFavoriteHadiths(prev => new Map(prev).set(hadithId, fav));
-    } else {
-      setFavoriteHadiths(prev => {
+  const onFavoriteChange = useCallback((hadithId: number, isFavorited: boolean) => {
+    setFavoriteHadiths(prev => {
         const newMap = new Map(prev);
-        newMap.delete(hadithId);
+        if (isFavorited) {
+            const hadith = narratorHadiths.find(h => h.id === hadithId);
+            if (hadith) {
+              const fav: FavoriteHadith = { ...hadith, note: '', addedAt: new Date() };
+              newMap.set(hadithId, fav);
+            }
+        } else {
+            newMap.delete(hadithId);
+        }
         return newMap;
-      });
-    }
-  };
+    });
+  }, [narratorHadiths]);
 
 
   return (

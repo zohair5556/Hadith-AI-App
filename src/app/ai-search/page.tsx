@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -53,13 +54,12 @@ export default function AISearchPage() {
     }
   }, [user, toast]);
 
-  const onFavoriteChange = (hadithId: number, isFavorited: boolean) => {
-    const hadith = results.find(h => h.id === hadithId);
-    if (!hadith) return;
-    
+  const onFavoriteChange = React.useCallback((hadithId: number, isFavorited: boolean) => {
     setFavoriteHadiths(prev => {
         const newMap = new Map(prev);
         if (isFavorited) {
+            const hadith = results.find(h => h.id === hadithId);
+            if (!hadith) return prev;
             const fav: FavoriteHadith = { ...hadith, note: '', addedAt: new Date() };
             newMap.set(hadithId, fav);
         } else {
@@ -67,7 +67,7 @@ export default function AISearchPage() {
         }
         return newMap;
     });
-  };
+  }, [results]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

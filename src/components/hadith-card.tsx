@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Hadith } from '@/lib/types';
@@ -28,9 +29,9 @@ type HadithCardProps = {
   onExplain: () => void;
   onSelect: (isSelected: boolean) => void;
   isSelected: boolean;
-  isFavorite?: boolean;
-  onFavoriteChange?: (hadithId: number, isFavorited: boolean) => void;
-  isFavoritesLoading?: boolean;
+  isFavorite: boolean;
+  onFavoriteChange: (hadithId: number, isFavorited: boolean) => void;
+  isFavoritesLoading: boolean;
 };
 
 export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite, onFavoriteChange, isFavoritesLoading }: HadithCardProps) {
@@ -56,19 +57,25 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
       });
       return;
     }
-
-    if (!onFavoriteChange) return;
     
     setIsTogglingFavorite(true);
     try {
       if (isFavorite) {
-        await removeFavorite(user.uid, hadith.id);
-        onFavoriteChange(hadith.id, false);
-        toast({ title: "Removed from Favorites" });
+        const result = await removeFavorite(user.uid, hadith.id);
+        if (result.success) {
+          onFavoriteChange(hadith.id, false);
+          toast({ title: "Removed from Favorites" });
+        } else {
+            throw new Error(result.error);
+        }
       } else {
-        await addFavorite(user.uid, hadith.id);
-        onFavoriteChange(hadith.id, true);
-        toast({ title: "Added to Favorites" });
+        const result = await addFavorite(user.uid, hadith.id);
+         if (result.success) {
+          onFavoriteChange(hadith.id, true);
+          toast({ title: "Added to Favorites" });
+        } else {
+            throw new Error(result.error);
+        }
       }
     } catch (error) {
       toast({
@@ -81,8 +88,6 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
     }
   };
 
-  const showFavoriteButton = onFavoriteChange !== undefined;
-
   return (
     <Card className="flex flex-col h-full hover:shadow-md transition-shadow duration-300">
        <CardHeader className="flex-row justify-between items-start">
@@ -94,7 +99,6 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
             </Badge>
         )}
         </div>
-        {showFavoriteButton && (
           <TooltipProvider>
               <Tooltip>
                   <TooltipTrigger asChild>
@@ -117,7 +121,6 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
                   </TooltipContent>
               </Tooltip>
           </TooltipProvider>
-        )}
       </CardHeader>
       <CardContent className="flex-1">
         <blockquote className="italic text-lg">

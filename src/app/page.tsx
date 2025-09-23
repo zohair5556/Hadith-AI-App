@@ -1,7 +1,8 @@
+
 "use client";
 
 import * as React from 'react';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { hadiths } from '@/lib/hadith-data';
 import { categories } from '@/lib/categories';
 import { narrators } from '@/lib/narrators';
@@ -112,21 +113,21 @@ export default function Home() {
     return hadiths.filter((h) => selectedIds.has(h.id));
   }, [selectedIds]);
 
-  const onFavoriteChange = (hadithId: number, isFavorited: boolean) => {
-    if (isFavorited) {
-      const hadith = filteredHadiths.find(h => h.id === hadithId);
-      if(hadith) {
-        const fav: FavoriteHadith = { ...hadith, note: '', addedAt: new Date() };
-        setFavoriteHadiths(prev => new Map(prev).set(hadithId, fav));
-      }
-    } else {
-      setFavoriteHadiths(prev => {
+  const onFavoriteChange = useCallback((hadithId: number, isFavorited: boolean) => {
+    setFavoriteHadiths(prev => {
         const newMap = new Map(prev);
-        newMap.delete(hadithId);
+        if (isFavorited) {
+            const hadith = hadiths.find(h => h.id === hadithId);
+            if(hadith) {
+              const fav: FavoriteHadith = { ...hadith, note: '', addedAt: new Date() };
+              newMap.set(hadithId, fav);
+            }
+        } else {
+            newMap.delete(hadithId);
+        }
         return newMap;
-      });
-    }
-  };
+    });
+  }, []);
 
   return (
     <div className="flex-1 p-4 md:p-8">
