@@ -78,7 +78,7 @@ export function HadithComparisonSheet({
                     )}
                   <Separator className="my-4" />
                   <div className="text-xs text-muted-foreground space-y-2">
-                    <p><Badge variant="outline">Source</Badge> {hadith.source}</p>
+                    <div className="flex items-center gap-2"><Badge variant="outline">Source</Badge> {hadith.source}</div>
                   </div>
                 </div>
               )})}
