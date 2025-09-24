@@ -1,4 +1,3 @@
-// src/app/signup/page.tsx
 'use client';
 
 import * as React from 'react';
@@ -37,7 +36,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export default function SignupPage() {
-  const { signup } = useAuth();
+  const { user, signup } = useAuth();
   const router = useRouter();
   const [error, setError] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
@@ -50,16 +49,22 @@ export default function SignupPage() {
     },
   });
 
+  React.useEffect(() => {
+    if (user) {
+      router.push('/profile');
+    }
+  }, [user, router]);
+
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
     setError(null);
     try {
       await signup(values.email, values.password);
-      router.push('/profile');
+      // Let the useEffect handle the redirect
     } catch (error: any) {
       setError(error.message);
+      setIsLoading(false);
     }
-    setIsLoading(false);
   }
 
   return (

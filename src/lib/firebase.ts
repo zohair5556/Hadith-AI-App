@@ -3,13 +3,12 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig: FirebaseOptions = {
-  "projectId": "studio-8917229059-3f67e",
-  "appId": "1:157304020716:web:137c1ddb4b7f674f3acfc9",
-  "apiKey": "AIzaSyBoO8yMk7_pi-3mjJnpNixmxdUB07P-u-s",
-  "authDomain": "studio-8917229059-3f67e.firebaseapp.com",
-  "measurementId": "",
-  "storageBucket": "studio-8917229059-3f67e.appspot.com",
-  "messagingSenderId": "157304020716"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
 // Initialize Firebase
