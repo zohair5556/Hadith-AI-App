@@ -93,7 +93,7 @@ export function HadithExplanationDialog({ hadith, open, onOpenChange }: HadithEx
     return (
         <ScrollArea className="max-h-[60vh] mt-4 pr-6">
             <div
-                className="prose prose-sm dark:prose-invert"
+                className="prose prose-sm dark:prose-invert max-w-none"
                 dangerouslySetInnerHTML={{ __html: explanation.replace(/\n/g, '<br />') }}
             />
         </ScrollArea>
@@ -117,11 +117,11 @@ export function HadithExplanationDialog({ hadith, open, onOpenChange }: HadithEx
                 <div className='flex items-center gap-4'>
                      <Button onClick={handleListen} disabled={isGeneratingAudio}>
                         {isGeneratingAudio ? (
-                            <LoaderCircle className="animate-spin" />
+                            <LoaderCircle className="mr-2 animate-spin" />
                         ) : (
-                            <Volume2 />
+                            <Volume2 className="mr-2" />
                         )}
-                        {isGeneratingAudio ? 'Generating...' : 'Listen to Explanation'}
+                        {isGeneratingAudio ? 'Generating...' : 'Listen'}
                     </Button>
                 </div>
             )}

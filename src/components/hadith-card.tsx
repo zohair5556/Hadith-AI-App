@@ -129,24 +129,33 @@ export function HadithCard({ hadith, onExplain, onSelect, isSelected, isFavorite
         {narrator ? (
             <Link href={`/narrators/${narrator.slug}`} className="text-sm text-muted-foreground mt-4 hover:underline">- {hadith.narrator}</Link>
         ) : (
-            <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+            <div className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</div>
         )}
       </CardContent>
       <Separator className="my-0" />
       <CardFooter className="flex justify-between items-center p-4 bg-muted/50">
-        <div className="flex items-center space-x-2">
-            <Checkbox
-              id={`compare-${hadith.id}`}
-              checked={isSelected}
-              onCheckedChange={handleCheckedChange}
-            />
-            <Label
-              htmlFor={`compare-${hadith.id}`}
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
-              Compare
-            </Label>
-        </div>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id={`compare-${hadith.id}`}
+                    checked={isSelected}
+                    onCheckedChange={handleCheckedChange}
+                  />
+                  <Label
+                    htmlFor={`compare-${hadith.id}`}
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                  >
+                    Compare
+                  </Label>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>Select multiple hadiths to compare them.</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
         <div className="flex items-center gap-2">
             <TooltipProvider>
               <Tooltip>

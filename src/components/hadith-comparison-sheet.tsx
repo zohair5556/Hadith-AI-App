@@ -74,11 +74,11 @@ export function HadithComparisonSheet({
                    {narrator ? (
                         <Link href={`/narrators/${narrator.slug}`} className="text-sm text-muted-foreground mt-4 hover:underline">- {hadith.narrator}</Link>
                     ) : (
-                        <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+                        <div className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</div>
                     )}
                   <Separator className="my-4" />
                   <div className="text-xs text-muted-foreground space-y-2">
-                    <div className="flex items-center gap-2"><Badge variant="outline">Source</Badge> {hadith.source}</div>
+                    <div className="flex items-center gap-2"><Badge variant="outline">Source</Badge> <span>{hadith.source}</span></div>
                   </div>
                 </div>
               )})}
@@ -108,7 +108,7 @@ export function HadithComparisonSheet({
                 )}
                 {comparison && (
                      <div
-                        className="prose prose-sm dark:prose-invert"
+                        className="prose prose-sm dark:prose-invert max-w-none"
                         dangerouslySetInnerHTML={{ __html: comparison.replace(/\n/g, '<br />') }}
                     />
                 )}

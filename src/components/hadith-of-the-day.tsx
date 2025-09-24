@@ -102,7 +102,7 @@ export function HadithOfTheDayCard({ hadith, onExplain, isFavorite, onFavoriteCh
          {narrator ? (
             <Link href={`/narrators/${narrator.slug}`} className="text-sm text-muted-foreground mt-4 hover:underline">- {hadith.narrator}</Link>
         ) : (
-            <p className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</p>
+            <div className="text-sm text-muted-foreground mt-4">- {hadith.narrator}</div>
         )}
       </CardContent>
       <CardFooter className="flex justify-between items-center">
